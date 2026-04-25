@@ -1,0 +1,43 @@
+# Visual Studio
+.vs/
+
+# Build + Unreal folders
+Build/
+DerivedDataCache/
+FileOpenOrder/
+Intermediate/
+Saved/
+
+# Debug / solution files
+*.pdb
+*.sln
+*.vcxproj
+*-Debug.*
+
+# macOS
+.DS_Store
+
+# Linux project files
+*.user
+*.pro
+*.pri
+*.kdev4
+
+# Linux debug files
+*.sym
+*.debug
+
+# Ignore most binaries
+Binaries/
+
+# Allow plugins (override ignore)
+!Plugins/
+
+# Allow editor-required binaries inside Binaries
+!Binaries/**Editor*
+
+# Keep ignoring Intermediate (redundant but safe)
+Intermediate/
+
+# Config files we don't want modified
+*.vsconfig
