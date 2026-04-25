@@ -1,43 +1,15 @@
-# Visual Studio
-.vs/
-
-# Build + Unreal folders
-Build/
+# Unreal Engine generated folders
+Binaries/
 DerivedDataCache/
-FileOpenOrder/
 Intermediate/
 Saved/
+.vs/
 
-# Debug / solution files
-*.pdb
-*.sln
-*.vcxproj
-*-Debug.*
+# Large asset caches (VERY IMPORTANT)
+Content/Zen/
+**/*.ucas
+**/*.utoc
+**/*.upipelinecache
 
-# macOS
-.DS_Store
-
-# Linux project files
-*.user
-*.pro
-*.pri
-*.kdev4
-
-# Linux debug files
-*.sym
-*.debug
-
-# Ignore most binaries
-Binaries/
-
-# Allow plugins (override ignore)
-!Plugins/
-
-# Allow editor-required binaries inside Binaries
-!Binaries/**Editor*
-
-# Keep ignoring Intermediate (redundant but safe)
-Intermediate/
-
-# Config files we don't want modified
-*.vsconfig
+# Build artifacts
+Build/
