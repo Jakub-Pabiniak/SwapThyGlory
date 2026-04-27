@@ -13,9 +13,7 @@ class SWAPTHYGLORY_API UBasicEventFlag : public UPrimaryDataAsset
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool EventHasHappened;
-
+	FString FlagID = this->GetName();
 	// Instanced so that we can create list of actions in editor
 	UPROPERTY(EditAnywhere, Instanced, Category = "Actions")
 	TArray<UInteractActions*> Actions;

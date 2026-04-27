@@ -223,6 +223,23 @@ public:
 	}
 };
 
+UCLASS(DisplayName = "Action: UnComplete Flag")
+class SWAPTHYGLORY_API UAction_UnCompleteFlag : public UInteractActions
+{
+	GENERATED_BODY()
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Flag")
+	UBasicEventFlag* EventToUnComplete;
+	virtual void ExecuteAction(AActor* Target, ABaseForCharacters* Interactor) override
+	{
+		UMainGameGameInstance* GameInstance = CastChecked<UMainGameGameInstance>(Target->GetGameInstance());
+		if (GameInstance->CompletedEvents.Find(EventToUnComplete->FlagID))
+		{
+			GameInstance->CompletedEvents.Remove(EventToUnComplete->FlagID);
+		}
+	}
+};
+
 // Add New Actions Action
 // Add New Actions To Actor's Interaction Menager
 
@@ -271,7 +288,8 @@ public:
 	FActionList ActionsIfNotCompleted;
 	virtual void ExecuteAction(AActor* Target, ABaseForCharacters* Interactor) override
 	{
-		if (FlagToCheck->EventHasHappened)
+		UMainGameGameInstance* GameInstance = CastChecked<UMainGameGameInstance>(Target->GetGameInstance());
+		if (GameInstance->CompletedEvents.Find(FlagToCheck->FlagID))
 		{
 			for (UInteractActions* Action : ActionsIfCompleted.Actions)
 			{
